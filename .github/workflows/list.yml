@@ -2,20 +2,42 @@ name: List
 on:
   push:
     branches: [main]
-    paths: ["modules/**", "scripts/gallery.mjs"]
+    paths: ["modules/**", "scripts/**", ".github/workflows/list.yml"]
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency: list
 jobs:
   readme:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - run: node scripts/gallery.mjs
       - run: |
-          git add -A
+          git add README.md
           git diff --cached --quiet && exit 0
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update the list of modules"
           git push
+  # the list and the files that the DevPixel app reads
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }
+      - run: node scripts/site.mjs site
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

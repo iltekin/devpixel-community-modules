@@ -10,11 +10,11 @@ None yet. Yours could be the first.
 
 ## Put one on your display
 
-Connect your AI agent in the DevPixel app (**Settings → AI agents**), then tell it which one you want:
+In the DevPixel app, click **+** and open **Community**. Choose a module and click **Add**.
+
+Or tell your AI agent, once it is connected in the app under **Settings → AI agents**:
 
 > Install people-in-space from the DevPixel community modules.
-
-It reads the module, tests it and puts it on your display. Without an agent: download the module's folder, click **+** in the app and choose **Import a module**.
 
 A module can draw on the display and ask web addresses for data. It can't read your files or run programs on your Mac. Every module here has been read by a person before it was added, but it is still code from somebody else, so look at the addresses it uses.
 
