@@ -1,0 +1,55 @@
+{
+  "actions" : [
+    {
+      "id" : "gram",
+      "label" : "Gram Altın"
+    },
+    {
+      "id" : "ceyrek",
+      "label" : "Çeyrek Altın"
+    },
+    {
+      "id" : "tam",
+      "label" : "Tam Altın"
+    },
+    {
+      "id" : "ons",
+      "label" : "Ons ($)"
+    }
+  ],
+  "author" : "Sezer Iltekin",
+  "category" : "Finance",
+  "description" : "Live Turkish gold prices in TRY and Ounce gold in USD with trend indicator.",
+  "icon" : {
+    "color" : "#B45309",
+    "path" : "M8.4 6.2H15.6L17.3 12.2H6.7L8.4 6.2ZM2.9 14.2H10.1L11.6 20.2H1.4L2.9 14.2ZM13.9 14.2H21.1L22.6 20.2H12.4L13.9 14.2ZM19.5 2.2L20.4 4.3L22.5 5.2L20.4 6.1L19.5 8.2L18.6 6.1L16.5 5.2L18.6 4.3L19.5 2.2Z"
+  },
+  "inputs" : [
+    {
+      "default" : "Gram",
+      "help" : "Gösterilecek altın türü.",
+      "key" : "goldType",
+      "label" : "Altın Türü",
+      "options" : [
+        "Gram",
+        "Çeyrek",
+        "Yarım",
+        "Tam",
+        "Ata",
+        "22 Ayar",
+        "Ons ($)"
+      ],
+      "type" : "enum"
+    },
+    {
+      "default" : "#FFD700",
+      "help" : "Fiyat metninin rengi.",
+      "key" : "textColor",
+      "label" : "Fiyat Rengi",
+      "type" : "color"
+    }
+  ],
+  "name" : "Altın Fiyatları",
+  "refreshInterval" : 0.5,
+  "version" : "1.1.0"
+}
