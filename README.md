@@ -24,7 +24,7 @@ You don't have to know Git or write a line of code. When your agent has made a n
 
 > Share my bus module with the DevPixel community.
 
-The rules are short: [CONTRIBUTING.md](CONTRIBUTING.md). Agents find their steps in [AGENTS.md](AGENTS.md).
+Every module comes in through a pull request and has the same four files: `manifest.json`, `module.js`, `icon.svg` and `preview.png`. The conditions are in [CONTRIBUTING.md](CONTRIBUTING.md). Agents find their steps in [AGENTS.md](AGENTS.md).
 
 ## License
 

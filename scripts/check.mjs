@@ -5,13 +5,17 @@ import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import vm from "node:vm";
 
-const FILES = ["manifest.json", "module.js", "preview.png"];
-const LIMIT = { "manifest.json": 30_000, "module.js": 200_000, "preview.png": 300_000 };
+const FILES = ["manifest.json", "module.js", "icon.svg", "preview.png"];
+const LIMIT = { "manifest.json": 30_000, "module.js": 200_000, "icon.svg": 5_000, "preview.png": 300_000 };
 const FIELDS = ["name", "author", "version", "description", "category", "icon", "refreshInterval", "inputs", "actions"];
 const TYPES = ["string", "secret", "color", "bool", "int", "enum"];
 const SECRET = /sk-[\w-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|AKIA[A-Z0-9]{16}|[?&](api_?key|appid|token|secret|access_token)=[\w-]{8,}/i;
 const text = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
 const color = (v) => typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v);
+
+/** The one form icon.svg has, made from the manifest. ModuleSymbol.file in the app writes the same. */
+export const iconFile = ({ color, path }) => `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96"><rect width="96" height="96" rx="23" fill="${color}"/>`
+  + `<svg x="20" y="20" width="56" height="56" viewBox="0 0 24 24"><path fill="#ffffff" fill-rule="evenodd" d="${path.trim()}"/></svg></svg>\n`;
 
 export function check(folder) {
   const errors = [], hosts = new Set(), say = (t) => errors.push(t);
@@ -44,11 +48,15 @@ export function check(folder) {
     if (scheme === "http" && !/^(localhost|127\.|10\.|192\.168\.|[\w-]+\.local$)/.test(host)) say(`http://${host} doesn't work in the app. Use https.`);
   }
 
+  if (m && iconIsValid(m.icon) && readFileSync(join(folder, "icon.svg"), "utf8") !== iconFile(m.icon)) say("icon.svg doesn't match \"icon\" in the manifest. Let the app write it with share_module.");
+
   const png = readFileSync(join(folder, "preview.png"));
   if (png.length < 24 || png.toString("latin1", 1, 4) !== "PNG") say("preview.png is not a PNG.");
   else if (png.readUInt32BE(16) !== 576 || png.readUInt32BE(20) !== 144) say("preview.png must be the picture the app makes, 576×144.");
   return { id, errors, hosts: [...hosts].sort(), manifest: m };
 }
+
+const iconIsValid = (i) => color(i?.color) && typeof i.path === "string" && i.path.length <= 4000 && /^\s*[Mm][MmLlHhVvCcSsQqTtAaZz0-9eE+\-.,\s]+$/.test(i.path);
 
 function manifest(m, say) {
   for (const k of Object.keys(m)) if (!FIELDS.includes(k)) say(`The app doesn't know "${k}" in the manifest.`);
@@ -58,7 +66,7 @@ function manifest(m, say) {
   if (!text(m.category, 24)) say("\"category\" is missing, such as Science, Finance, Travel, Sports or Fun.");
   if (m.version !== undefined && !text(m.version, 20)) say("\"version\" must be a short text.");
   if (typeof m.refreshInterval !== "number" || !(m.refreshInterval >= 0.2)) say("\"refreshInterval\" must be at least 0.2.");
-  if (!m.icon || !color(m.icon.color) || typeof m.icon.path !== "string" || m.icon.path.length > 4000 || !/^\s*[Mm][MmLlHhVvCcSsQqTtAaZz0-9eE+\-.,\s]+$/.test(m.icon.path))
+  if (!iconIsValid(m.icon))
     say("\"icon\" must have a \"color\" such as #2F5BD7 and a \"path\", the d of an SVG path on a 24×24 grid.");
   if (!Array.isArray(m.inputs)) say("\"inputs\" must be a list; it may be empty.");
   const keys = new Set();

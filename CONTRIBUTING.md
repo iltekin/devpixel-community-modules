@@ -1,47 +1,61 @@
-# Rules for shared modules
+# Conditions for shared modules
 
-One pull request adds or changes one module. The owner of this repository reads it before it is added.
+Modules come in through a pull request, and only that way. One pull request adds or changes one module. A check looks at the conditions marked with ✔︎, then the owner of this repository reads the module before it is added.
 
-## The files
+## 1. The files ✔︎
 
-A module is a folder `modules/<id>/` with exactly these files:
+Every module has the same four files, with these names, in this place:
 
-| file | what it is |
+| Path | What it is |
 | --- | --- |
-| `manifest.json` | name, author, description, category, icon, settings |
-| `module.js` | the code |
-| `preview.png` | the picture for the list |
+| `modules/<id>/manifest.json` | name, author, description, category, icon and settings |
+| `modules/<id>/module.js` | the code |
+| `modules/<id>/icon.svg` | the icon: 96×96, a white shape on a coloured tile |
+| `modules/<id>/preview.png` | the preview: 576×144, one picture of the display |
 
-The DevPixel app writes all three when an agent calls `share_module`. The id is lowercase letters, digits and dashes, such as `people-in-space`, and stays the same for later versions.
+- `<id>` is lowercase letters, digits and dashes, such as `people-in-space`. It stays the same for later versions.
+- There are no other files and no folders inside.
+- You don't make `icon.svg` and `preview.png` by hand. The DevPixel app writes them when an agent calls `share_module`: the icon from `icon` in the manifest, the preview from the module's `preview()`. `icon.svg` must match the manifest.
+- A pull request changes nothing outside its module's folder.
 
-## What a module needs
+## 2. The manifest ✔︎
 
-- **It works at once.** It shows something sensible with its default settings, and something calm without internet.
-- **It is readable** from across a desk, in a second.
-- **It has an icon** that its author or agent drew, and a `preview()`.
-- **It says what it does.** `description` is one line in English. The module itself may speak any language; if it does, say which in the pull request.
-- **Its code can be read.** No minified or scrambled code, no `eval`, no code loaded from the internet.
+- `name`: up to 24 characters. `author`: up to 40.
+- `description`: one line in English, up to 140 characters. The module itself may speak any language; if it does, say which in the pull request.
+- `category`: such as Science, Finance, Travel, Sports or Fun.
+- `icon`: a colour and one SVG path on a 24×24 grid.
+- `refreshInterval` and `inputs`, as the app's guide describes.
 
-## Data
+## 3. The code
 
-- Use public `https://` addresses that allow this use, and name the source in the pull request.
+- ✔︎ It defines `render(config)` and `preview(config)`.
+- The preview needs no internet and always looks the same.
+- ✔︎ It uses no `eval` and is not minified.
+- A person can read and follow it. It loads no code from the internet.
+- It works at once with its default settings, and shows something calm without internet.
+- It is readable from across a desk, in a second.
+
+## 4. The data
+
+- ✔︎ Public addresses are `https://`.
+- The source allows this use. Name it in the pull request.
+- ✔︎ No key or password is in the files. Declare a `secret` input; the user fills it in.
 - Ask rarely: once a minute at most, less often if the data changes slowly.
-- Never put a key or password into the files. Declare a `secret` input; the user fills it in.
 - Send nothing about the user anywhere, except what the module needs for what it shows, such as the city for the weather.
 
-## What doesn't belong here
+## 5. What doesn't belong here
 
 - Anything personal: home addresses, private servers, account names as defaults.
 - Logos, pictures and code that you may not pass on.
 - Hate, sexual content, gambling, advertising, and anything meant to mislead.
 - A second module that does the same as an existing one. Improve that one instead.
 
-## Changing a module
+## 6. Changing a module
 
 Only its author changes what a module does. Anybody may fix something that is broken; say what was wrong.
 
-## License
+## 7. License
 
 By opening a pull request you put the module under the [MIT license](LICENSE) and confirm that you may do so. Your GitHub account and the `author` name in the manifest are public.
 
-Do you want your module taken out again, or does one here break these rules? [Open an issue](../../issues/new/choose).
+Do you want your module taken out again, or does one here break these conditions? [Open an issue](../../issues/new/choose).
