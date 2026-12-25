@@ -1,0 +1,18 @@
+name: Check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  module:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The check itself comes from main, so that a pull request can't change it.
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event.pull_request.base.sha }}", path: main, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: change, fetch-depth: 2, persist-credentials: false }
+      - run: |
+          git -C change -c core.quotePath=false diff --name-only HEAD^1 HEAD > changed.txt
+          node main/scripts/check.mjs --changed changed.txt change
