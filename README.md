@@ -5,7 +5,9 @@ Modules for the [DevPixel®](https://devpixel.app) LED display, made by the peop
 ## Modules
 
 <!-- modules:start -->
-None yet. Yours could be the first.
+| | Module | On the display |
+| --- | --- | --- |
+| <img src="modules/people-in-space/icon.svg" width="48" alt=""> | **[People in Space](modules/people-in-space)** by Sezer Iltekin<br>Live count of humans currently in space.<br><sub>Science · `people-in-space`</sub> | <img src="modules/people-in-space/preview.png" width="288" alt="People in Space on the display"> |
 <!-- modules:end -->
 
 ## Put one on your display
