@@ -7,6 +7,7 @@ Modules for the [DevPixel®](https://devpixel.app) LED display, made by the peop
 <!-- modules:start -->
 | | Module | On the display |
 | --- | --- | --- |
+| <img src="modules/tr-gold-price/icon.svg" width="48" alt=""> | **[Altın Fiyatları](modules/tr-gold-price)** by Sezer Iltekin<br>Live Turkish gold prices in TRY and Ounce gold in USD with trend indicator.<br><sub>Finance · `tr-gold-price`</sub> | <img src="modules/tr-gold-price/preview.png" width="288" alt="Altın Fiyatları on the display"> |
 | <img src="modules/people-in-space/icon.svg" width="48" alt=""> | **[People in Space](modules/people-in-space)** by Sezer Iltekin<br>Live count of humans currently in space.<br><sub>Science · `people-in-space`</sub> | <img src="modules/people-in-space/preview.png" width="288" alt="People in Space on the display"> |
 <!-- modules:end -->
 
