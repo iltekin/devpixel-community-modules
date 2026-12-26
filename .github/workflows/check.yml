@@ -13,6 +13,7 @@ jobs:
         with: { ref: "${{ github.event.pull_request.base.sha }}", path: main, persist-credentials: false }
       - uses: actions/checkout@v4
         with: { path: change, fetch-depth: 2, persist-credentials: false }
-      - run: |
+      - env: { PR_OPENER: "${{ github.event.pull_request.user.login }}" }
+        run: |
           git -C change -c core.quotePath=false diff --name-only HEAD^1 HEAD > changed.txt
           node main/scripts/check.mjs --changed changed.txt change

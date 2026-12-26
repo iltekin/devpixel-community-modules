@@ -2,7 +2,7 @@
 // The DevPixel app's own test (ModuleTester, ModuleSharing) covers the rest: keep the rules in step.
 import { appendFileSync, lstatSync, readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import vm from "node:vm";
 
 const FILES = ["manifest.json", "module.js", "icon.svg", "preview.png"];
@@ -56,6 +56,17 @@ export function check(folder) {
   return { id, errors, hosts: [...hosts].sort(), manifest: m };
 }
 
+/**
+ * The author is the GitHub account that opened the pull request. A module that is here already keeps its author,
+ * because others may repair it. `before` is that module's folder on main.
+ */
+export function authorError(author, opener, before) {
+  let kept = null;
+  try { kept = JSON.parse(readFileSync(join(before, "manifest.json"), "utf8")).author; } catch { /* a new module */ }
+  const wanted = kept ?? opener;
+  return !wanted || author === wanted ? null : `"author" must be "${wanted}", ${kept ? "the author this module already has" : "the GitHub username that opened this pull request"}.`;
+}
+
 const iconIsValid = (i) => color(i?.color) && typeof i.path === "string" && i.path.length <= 4000 && /^\s*[Mm][MmLlHhVvCcSsQqTtAaZz0-9eE+\-.,\s]+$/.test(i.path);
 
 function manifest(m, say) {
@@ -96,6 +107,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   }
   for (const folder of folders) {
     const { id, errors, hosts, manifest: m } = check(folder);
+    // PR_OPENER is set by the workflow; the script itself lies in the checkout of main.
+    const wrong = m && process.env.PR_OPENER && authorError(m.author, process.env.PR_OPENER, join(dirname(fileURLToPath(import.meta.url)), "..", "modules", id));
+    if (wrong) errors.push(wrong);
     if (errors.length) failed = true;
     report += `## ${id}\n\n${errors.length ? errors.map((e) => `- ❌ ${e}`).join("\n") : "✅ Everything is in order."}\n\nIt asks these addresses: ${hosts.length ? hosts.map((h) => `\`${h}\``).join(", ") : "none"}\n\n`
       + (m?.inputs?.some?.((i) => i?.type === "secret") ? "It asks the user for a key.\n\n" : "");

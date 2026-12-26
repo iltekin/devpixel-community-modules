@@ -4,7 +4,7 @@ The DevPixel app on the user's Mac has an MCP server, `http://127.0.0.1:6416/mcp
 
 ## Sharing a module
 
-1. Share only after the user has said yes, and tell them what becomes public: the module, the author name and their GitHub account.
+1. Share only after the user has said yes, and tell them what becomes public: the module and their GitHub username, which is shown as its author.
 2. Call `share_module`. It checks the module, writes `manifest.json`, `module.js`, `icon.svg` and `preview.png`, and gives you the commands for the pull request. A pull request is the only way in.
 3. Take everything personal out of the files first.
 4. Keep the four names and the place, `modules/<id>/`, and change nothing outside that folder. The list in the README is written automatically.

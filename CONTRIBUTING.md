@@ -20,7 +20,7 @@ Every module has the same four files, with these names, in this place:
 
 ## 2. The manifest ✔︎
 
-- `name`: up to 24 characters. `author`: up to 40.
+- `name`: up to 24 characters. `author`: the GitHub username that opens the pull request, not another name. It stays the same when somebody else repairs the module.
 - `description`: one line in English, up to 140 characters. The module itself may speak any language; if it does, say which in the pull request.
 - `category`: such as Science, Finance, Travel, Sports or Fun.
 - `icon`: a colour and one SVG path on a 24×24 grid.
@@ -56,6 +56,6 @@ Only its author changes what a module does. Anybody may fix something that is br
 
 ## 7. License
 
-By opening a pull request you put the module under the [MIT license](LICENSE) and confirm that you may do so. Your GitHub account and the `author` name in the manifest are public.
+By opening a pull request you put the module under the [MIT license](LICENSE) and confirm that you may do so. Your GitHub username is public: it is the `author` in the manifest.
 
 Do you want your module taken out again, or does one here break these conditions? [Open an issue](../../issues/new/choose).
