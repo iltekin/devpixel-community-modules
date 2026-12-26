@@ -1,0 +1,20 @@
+{
+  "author" : "iltekin",
+  "category" : "Fun",
+  "description" : "How many Wingelope pigeons are carrying letters across the world right now.",
+  "icon" : {
+    "color" : "#2F6FB5",
+    "path" : "M2 6.5L9.5 9L12 3L16 9.2A3.4 3.4 0 0 1 20.2 8.6L22.5 10.2L20.4 11.2C20.2 15.6 17 18.5 12.5 18.5L8.5 21L8.8 17.6C6 16.4 3.4 12.6 2 6.5zM18 10a.9.9 0 1 0 0 1.8a.9.9 0 1 0 0-1.8z"
+  },
+  "inputs" : [
+    {
+      "default" : "#FFD98A",
+      "key" : "color",
+      "label" : "Number color",
+      "type" : "color"
+    }
+  ],
+  "name" : "Wingelope Pigeons",
+  "refreshInterval" : 0.2,
+  "version" : "1.0.0"
+}
