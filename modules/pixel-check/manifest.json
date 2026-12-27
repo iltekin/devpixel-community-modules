@@ -1,0 +1,69 @@
+{
+  "actions" : [
+    {
+      "id" : "next",
+      "label" : "Next Pattern"
+    },
+    {
+      "id" : "prev",
+      "label" : "Previous Pattern"
+    },
+    {
+      "id" : "rgbw",
+      "label" : "Cycle R / G / B / W"
+    },
+    {
+      "id" : "auto",
+      "label" : "Auto Cycle"
+    }
+  ],
+  "author" : "iltekin",
+  "category" : "Utilities",
+  "description" : "Test every LED and RGB sub-channel with solid colors, color bars, grid, checkerboard, and line scan patterns.",
+  "icon" : {
+    "color" : "#0F766E",
+    "path" : "M3.4 2.5h2.8a.9.9 0 0 1 .9.9v2.8a.9.9 0 0 1-.9.9H3.4a.9.9 0 0 1-.9-.9V3.4a.9.9 0 0 1 .9-.9zm7.2 0h2.8a.9.9 0 0 1 .9.9v2.8a.9.9 0 0 1-.9.9h-2.8a.9.9 0 0 1-.9-.9V3.4a.9.9 0 0 1 .9-.9zm7.2 0h2.8a.9.9 0 0 1 .9.9v2.8a.9.9 0 0 1-.9.9h-2.8a.9.9 0 0 1-.9-.9V3.4a.9.9 0 0 1 .9-.9zM3.4 9.7h2.8a.9.9 0 0 1 .9.9v2.8a.9.9 0 0 1-.9.9H3.4a.9.9 0 0 1-.9-.9v-2.8a.9.9 0 0 1 .9-.9zm7.2 0h2.8a.9.9 0 0 1 .9.9v2.8a.9.9 0 0 1-.9.9h-2.8a.9.9 0 0 1-.9-.9v-2.8a.9.9 0 0 1 .9-.9zm-7.2 7.2h2.8a.9.9 0 0 1 .9.9v2.8a.9.9 0 0 1-.9.9H3.4a.9.9 0 0 1-.9-.9v-2.8a.9.9 0 0 1 .9-.9zm6.4.9l1.8-1.8l2.6 2.6l6-6l1.8 1.8l-7.8 7.8z"
+  },
+  "inputs" : [
+    {
+      "default" : "Auto Cycle",
+      "help" : "Choose automatic pattern rotation or lock a specific test screen.",
+      "key" : "pattern",
+      "label" : "Pattern",
+      "options" : [
+        "Auto Cycle",
+        "Red",
+        "Green",
+        "Blue",
+        "White",
+        "Test Card",
+        "Checkerboard",
+        "Grid & Border",
+        "Line Scan",
+        "Black"
+      ],
+      "type" : "enum"
+    },
+    {
+      "default" : 3,
+      "help" : "Seconds per pattern during Auto Cycle.",
+      "key" : "interval",
+      "label" : "Cycle Seconds",
+      "max" : 30,
+      "min" : 1,
+      "type" : "int"
+    },
+    {
+      "default" : 100,
+      "help" : "LED intensity percentage to check low-brightness uniformity.",
+      "key" : "level",
+      "label" : "Level (%)",
+      "max" : 100,
+      "min" : 20,
+      "type" : "int"
+    }
+  ],
+  "name" : "Pixel Check",
+  "refreshInterval" : 0.2,
+  "version" : "1.0.0"
+}
