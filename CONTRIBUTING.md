@@ -25,6 +25,7 @@ Every module has the same four files, with these names, in this place:
 - `category`: such as Science, Finance, Travel, Sports or Fun.
 - `icon`: a colour and one SVG path on a 24×24 grid.
 - `refreshInterval` and `inputs`, as the app's guide describes.
+- `showByItself` is optional: a `label` of up to 40 characters that says when the module comes to the display by itself, and `every`, 10 to 86400 seconds.
 
 ## 3. The code
 
@@ -34,6 +35,7 @@ Every module has the same four files, with these names, in this place:
 - A person can read and follow it. It loads no code from the internet.
 - It works at once with its default settings, and shows something calm without internet.
 - It is readable from across a desk, in a second.
+- If it shows by itself, it does so only for real news, and once for each. ✔︎ It defines `news(config)`.
 
 ## 4. The data
 

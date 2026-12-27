@@ -7,7 +7,7 @@ import vm from "node:vm";
 
 const FILES = ["manifest.json", "module.js", "icon.svg", "preview.png"];
 const LIMIT = { "manifest.json": 30_000, "module.js": 200_000, "icon.svg": 5_000, "preview.png": 300_000 };
-const FIELDS = ["name", "author", "version", "description", "category", "icon", "refreshInterval", "inputs", "actions"];
+const FIELDS = ["name", "author", "version", "description", "category", "icon", "refreshInterval", "inputs", "actions", "showByItself"];
 const TYPES = ["string", "secret", "color", "bool", "int", "enum"];
 const SECRET = /sk-[\w-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|AKIA[A-Z0-9]{16}|[?&](api_?key|appid|token|secret|access_token)=[\w-]{8,}/i;
 const text = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
@@ -40,6 +40,7 @@ export function check(folder) {
   try { new vm.Script(js, { filename: "module.js" }); } catch (e) { say(`module.js: ${e.name}: ${e.message}`); }
   for (const f of ["render", "preview"]) if (!new RegExp(`\\bfunction\\s+${f}\\s*\\(`).test(js)) say(`module.js must define \`function ${f}(config)\`.`);
   if (m?.actions?.length && !/\bfunction\s+handleAction\s*\(/.test(js)) say("The manifest has actions, so module.js must define `function handleAction(id)`.");
+  if (m?.showByItself && !/\bfunction\s+news\s*\(/.test(js)) say("The manifest has \"showByItself\", so module.js must define `function news(config)`.");
   if (/\beval\s*\(|new\s+Function\b/.test(js)) say("module.js must not use eval or new Function.");
   if (SECRET.test(js) || SECRET.test(JSON.stringify(m))) say("There seems to be a key or password in the files. Declare a \"secret\" input instead.");
   if (js.split("\n").some((l) => l.length > 600 && !/base64|["'`][A-Za-z0-9+/=]{500,}["'`]/.test(l))) say("module.js has lines of more than 600 characters. Shared code must be readable, not minified.");
@@ -92,6 +93,8 @@ function manifest(m, say) {
     if (i.type === "enum" && !(Array.isArray(i.options) && i.options.includes(i.default))) say(at + "it needs options and a default that is one of them.");
   }
   if (m.actions !== undefined && !(Array.isArray(m.actions) && m.actions.length <= 5 && m.actions.every((a) => text(a?.id, 40) && text(a?.label, 40)))) say("\"actions\" must be a list of at most 5, each with an id and a label.");
+  const news = m.showByItself;
+  if (news !== undefined && !(text(news?.label, 40) && typeof news.every === "number" && news.every >= 10 && news.every <= 86400)) say("\"showByItself\" needs a \"label\" of 1 to 40 characters and \"every\", 10 to 86400 seconds.");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -112,7 +115,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (wrong) errors.push(wrong);
     if (errors.length) failed = true;
     report += `## ${id}\n\n${errors.length ? errors.map((e) => `- ❌ ${e}`).join("\n") : "✅ Everything is in order."}\n\nIt asks these addresses: ${hosts.length ? hosts.map((h) => `\`${h}\``).join(", ") : "none"}\n\n`
-      + (m?.inputs?.some?.((i) => i?.type === "secret") ? "It asks the user for a key.\n\n" : "");
+      + (m?.inputs?.some?.((i) => i?.type === "secret") ? "It asks the user for a key.\n\n" : "")
+      + (m?.showByItself ? `It can come to the display by itself: ${JSON.stringify(m.showByItself.label ?? "")}\n\n` : "");
   }
   console.log(report || "No module to check.");
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report);
