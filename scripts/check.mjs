@@ -7,7 +7,7 @@ import vm from "node:vm";
 
 const FILES = ["manifest.json", "module.js", "icon.svg", "preview.png"];
 const LIMIT = { "manifest.json": 30_000, "module.js": 200_000, "icon.svg": 5_000, "preview.png": 300_000 };
-const FIELDS = ["name", "author", "version", "description", "category", "icon", "refreshInterval", "inputs", "actions", "showByItself"];
+const FIELDS = ["name", "author", "version", "description", "category", "icon", "refreshInterval", "inputs", "actions", "showByItself", "tr"];
 const TYPES = ["string", "secret", "color", "bool", "int", "enum"];
 const SECRET = /sk-[\w-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|AKIA[A-Z0-9]{16}|[?&](api_?key|appid|token|secret|access_token)=[\w-]{8,}/i;
 const text = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
@@ -95,6 +95,22 @@ function manifest(m, say) {
   if (m.actions !== undefined && !(Array.isArray(m.actions) && m.actions.length <= 5 && m.actions.every((a) => text(a?.id, 40) && text(a?.label, 40)))) say("\"actions\" must be a list of at most 5, each with an id and a label.");
   const news = m.showByItself;
   if (news !== undefined && !(text(news?.label, 40) && typeof news.every === "number" && news.every >= 10 && news.every <= 86400)) say("\"showByItself\" needs a \"label\" of 1 to 40 characters and \"every\", 10 to 86400 seconds.");
+  if (m.tr !== undefined) turkish(m, keys, say);
+}
+
+/** The Turkish texts, all optional. ManifestTexts in the app reads them. */
+function turkish({ tr, inputs, actions }, keys, say) {
+  const object = (v) => v !== null && typeof v === "object" && !Array.isArray(v), at = "\"tr\": ";
+  if (!object(tr)) return say(at + "it must be an object.");
+  for (const k of Object.keys(tr)) if (!["name", "description", "inputs", "actions", "showByItself"].includes(k)) say(at + `the app doesn't know "${k}".`);
+  for (const [k, max] of [["name", 24], ["description", 140], ["showByItself", 40]]) if (tr[k] !== undefined && !text(tr[k], max)) say(at + `"${k}" must have 1 to ${max} characters.`);
+  if (tr.inputs !== undefined && !object(tr.inputs)) say(at + "\"inputs\" must be an object.");
+  else for (const [key, i] of Object.entries(tr.inputs ?? {})) {
+    if (!keys.has(key)) { say(at + `there is no input "${key}".`); continue; }
+    if (!object(i) || (i.label !== undefined && !text(i.label, 60)) || (i.help !== undefined && typeof i.help !== "string")) { say(at + `input "${key}" may have a label of up to 60 characters, a help text and options.`); continue; }
+    if (i.options !== undefined && !(Array.isArray(i.options) && i.options.every((o) => text(o, 60)) && i.options.length === inputs.find((x) => x.key === key).options?.length)) say(at + `the options of "${key}" must be as many as in the input.`);
+  }
+  if (tr.actions !== undefined && !(object(tr.actions) && Object.entries(tr.actions).every(([id, label]) => text(label, 40) && (actions ?? []).some((a) => a.id === id)))) say(at + "\"actions\" must be labels by the id of an action.");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

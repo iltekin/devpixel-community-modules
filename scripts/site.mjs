@@ -21,7 +21,7 @@ const modules = readdirSync(join(root, "modules"), { withFileTypes: true }).filt
   mkdirSync(join(out, path), { recursive: true });
   for (const f of Object.keys(files)) copyFileSync(join(folder, f), join(out, path, f));
   return [{ id, name: m.name, author: m.author, description: m.description, category: m.category, icon: { color: m.icon.color, path: m.icon.path },
-    keys: m.inputs.filter((i) => i.type === "secret").map((i) => i.label), hosts, path, sha256: files }];
+    keys: m.inputs.filter((i) => i.type === "secret").map((i) => i.label), hosts, ...(m.tr && { tr: { name: m.tr.name, description: m.tr.description } }), path, sha256: files }];
 });
 writeFileSync(join(out, "index.json"), JSON.stringify({ format: 1, modules }) + "\n");
 writeFileSync(join(out, "index.html"), `<!doctype html><html lang="en"><meta charset="utf-8"><title>DevPixel community modules</title><meta http-equiv="refresh" content="0;url=https://github.com/iltekin/devpixel-community-modules"><a href="https://github.com/iltekin/devpixel-community-modules">DevPixel community modules</a></html>\n`);
