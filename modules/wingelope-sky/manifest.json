@@ -8,6 +8,12 @@
   },
   "inputs" : [
     {
+      "default" : true,
+      "key" : "animate",
+      "label" : "Bird animation",
+      "type" : "bool"
+    },
+    {
       "default" : "#FFD98A",
       "key" : "color",
       "label" : "Number color",
@@ -16,5 +22,5 @@
   ],
   "name" : "Wingelope Pigeons",
   "refreshInterval" : 0.2,
-  "version" : "1.0.1"
+  "version" : "1.1.0"
 }
