@@ -42,7 +42,7 @@ Every module has the same four files, with these names, in this place:
 
 - ✔︎ Public addresses are `https://`.
 - The source allows this use. Name it in the pull request.
-- ✔︎ No key or password is in the files. Declare a `secret` input; the user fills it in.
+- ✔︎ No key or password is in the files. Declare a `secret` input; the user fills it in. If the service takes the key in a header, send it there and not in the address: `httpGet(url, { "Authorization": "Bearer " + config.key })`.
 - Ask rarely: once a minute at most, less often if the data changes slowly.
 - Send nothing about the user anywhere, except what the module needs for what it shows, such as the city for the weather.
 

@@ -9,7 +9,7 @@ const FILES = ["manifest.json", "module.js", "icon.svg", "preview.png"];
 const LIMIT = { "manifest.json": 30_000, "module.js": 200_000, "icon.svg": 5_000, "preview.png": 300_000 };
 const FIELDS = ["name", "author", "version", "description", "category", "icon", "refreshInterval", "inputs", "actions", "showByItself", "tr"];
 const TYPES = ["string", "secret", "color", "bool", "int", "enum"];
-const SECRET = /sk-[\w-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|AKIA[A-Z0-9]{16}|[?&](api_?key|appid|token|secret|access_token)=[\w-]{8,}/i;
+const SECRET = /sk-[\w-]{16,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|AIza[\w-]{30,}|AKIA[A-Z0-9]{16}|Bearer\s+[\w.~+/-]{16,}|[?&](api_?key|appid|token|secret|access_token)=[\w-]{8,}/i;
 const text = (v, max) => typeof v === "string" && v.trim().length > 0 && v.length <= max;
 const color = (v) => typeof v === "string" && /^#[0-9A-Fa-f]{6}$/.test(v);
 
