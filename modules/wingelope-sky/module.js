@@ -48,8 +48,9 @@ function clouds(ms) {
 }
 
 function draw(config, value, ms) {
-  clouds(ms);
-  pigeon(1, Math.floor(ms / 200));
+  var t = config && config.animate === false ? 0 : ms;
+  clouds(t);
+  pigeon(1, Math.floor(t / 200));
   var text = value === null ? "..." : value > 99999 ? Math.floor(value / 1000) + "K" : String(value);
   var room = WIDTH - 21;
   var scale = textWidth(text, 2) <= room ? 2 : 1;
