@@ -43,7 +43,7 @@
       "type" : "bool"
     }
   ],
-  "name" : "After Nox",
+  "name" : "The Marauder’s Map",
   "refreshInterval" : 0.2,
   "tr" : {
     "actions" : {
@@ -63,7 +63,7 @@
         "label" : "Ağır çekim"
       }
     },
-    "name" : "Nox’tan Sonra"
+    "name" : "Çapulcu Haritası"
   },
   "version" : "5.0.0"
 }
