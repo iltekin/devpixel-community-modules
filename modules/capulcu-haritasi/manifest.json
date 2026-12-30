@@ -1,0 +1,69 @@
+{
+  "actions" : [
+    {
+      "id" : "start",
+      "label" : "Play from start"
+    },
+    {
+      "id" : "hall",
+      "label" : "Corridor"
+    },
+    {
+      "id" : "mirror",
+      "label" : "Mirror"
+    },
+    {
+      "id" : "nox",
+      "label" : "Nox"
+    },
+    {
+      "id" : "who",
+      "label" : "Free roam"
+    }
+  ],
+  "author" : "yusufaltunbicak",
+  "category" : "Entertainment",
+  "description" : "A talking gallery, a mischievous map, Lupin’s intervention and nine midnight patrols.",
+  "icon" : {
+    "color" : "#553775",
+    "path" : "M1 10a5 5 0 0 1 9.58-2h2.84A5 5 0 1 1 13 10h-2a5 5 0 0 1-10 0z M3.2 10a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z M15.2 10a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0z M12 14l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"
+  },
+  "inputs" : [
+    {
+      "default" : true,
+      "key" : "names",
+      "label" : "Show names",
+      "type" : "bool"
+    },
+    {
+      "default" : false,
+      "help" : "Plays the film at half speed.",
+      "key" : "slow",
+      "label" : "Half speed",
+      "type" : "bool"
+    }
+  ],
+  "name" : "After Nox",
+  "refreshInterval" : 0.2,
+  "tr" : {
+    "actions" : {
+      "hall" : "Koridor",
+      "mirror" : "Ayna",
+      "nox" : "Nox",
+      "start" : "Baştan oynat",
+      "who" : "Serbest dolaşım"
+    },
+    "description" : "Konuşan portreler, Snape’e bir şaka, Lupin ve dokuz gece gezintisi.",
+    "inputs" : {
+      "names" : {
+        "label" : "İsimleri göster"
+      },
+      "slow" : {
+        "help" : "Açıkken film yarı hızda oynar.",
+        "label" : "Ağır çekim"
+      }
+    },
+    "name" : "Nox’tan Sonra"
+  },
+  "version" : "5.0.0"
+}
