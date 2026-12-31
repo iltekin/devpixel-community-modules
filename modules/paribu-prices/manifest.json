@@ -1,0 +1,115 @@
+{
+  "actions" : [
+    {
+      "id" : "next",
+      "label" : "Next coin"
+    }
+  ],
+  "author" : "ulerdogan",
+  "category" : "Finance",
+  "description" : "Crypto tracking without an API key: live Paribu prices in TL or USDT, with pixel characters that follow the market.",
+  "icon" : {
+    "color" : "#15803D",
+    "path" : "M7 3a4 4 0 0 1 3.9 3h2.2a4 4 0 1 1 6.9 3.5c1.3 1.2 2 2.7 2 4.5c0 4.2-4.5 7-10 7s-10-2.8-10-7c0-1.8 .7-3.3 2-4.5A4 4 0 0 1 7 3zM7 5.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6zM17 5.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6zM5.5 13c1.2 3 3.6 4.8 6.5 4.8s5.3-1.8 6.5-4.8l-1.9-.7c-.9 2.2-2.5 3.5-4.6 3.5s-3.7-1.3-4.6-3.5z"
+  },
+  "inputs" : [
+    {
+      "default" : "BTC, ETH, SOL, USDT, PEPE",
+      "help" : "Up to 10, with commas. Choose the pair with a slash: BTC/USDT, BTC/TL, ETH",
+      "key" : "coins",
+      "label" : "Coins",
+      "type" : "string"
+    },
+    {
+      "default" : "TL",
+      "help" : "For coins without a pair, and for the stars of the day.",
+      "key" : "quote",
+      "label" : "Default currency",
+      "options" : [
+        "TL",
+        "USDT"
+      ],
+      "type" : "enum"
+    },
+    {
+      "default" : "Frog",
+      "help" : "It moves with the last 24 hours. The P badge does not.",
+      "key" : "character",
+      "label" : "Character",
+      "options" : [
+        "Frog",
+        "Bull and bear",
+        "Rocket",
+        "Whale",
+        "P badge",
+        "None"
+      ],
+      "type" : "enum"
+    },
+    {
+      "default" : true,
+      "help" : "The coloured dot to the left of the coin's name. Without a character: a large icon with its first letter.",
+      "key" : "coinBadges",
+      "label" : "Coin icon",
+      "type" : "bool"
+    },
+    {
+      "default" : true,
+      "help" : "After your coins: the largest rise and fall on Paribu, and how the whole market is doing.",
+      "key" : "stars",
+      "label" : "Stars of the day",
+      "type" : "bool"
+    },
+    {
+      "default" : 6,
+      "key" : "seconds",
+      "label" : "Seconds per coin",
+      "max" : 60,
+      "min" : 3,
+      "type" : "int"
+    }
+  ],
+  "name" : "Paribu Tracker",
+  "refreshInterval" : 0.2,
+  "tr" : {
+    "actions" : {
+      "next" : "Sonraki coin"
+    },
+    "description" : "API key olmadan kripto takibi: Paribu'dan TL veya USDT ile canlı fiyatlar ve piyasaya uyan piksel karakterler.",
+    "inputs" : {
+      "character" : {
+        "help" : "Son 24 saatteki değişime göre hareket eder. P rozeti değişmez.",
+        "label" : "Karakter",
+        "options" : [
+          "Kurbağa",
+          "Boğa ve ayı",
+          "Roket",
+          "Balina",
+          "P rozeti",
+          "Hiçbiri"
+        ]
+      },
+      "coinBadges" : {
+        "help" : "Coin adının solundaki renkli nokta. Karakter Hiçbiri ise baş harfli büyük ikon.",
+        "label" : "Coin ikonu"
+      },
+      "coins" : {
+        "help" : "Virgülle ayır, en fazla 10. Pariteyi / ile seç: BTC/USDT, BTC/TL, ETH",
+        "label" : "Coinler"
+      },
+      "quote" : {
+        "help" : "Paritesi yazılmayan coinler ve günün yıldızları için.",
+        "label" : "Varsayılan para birimi"
+      },
+      "seconds" : {
+        "label" : "Coin başına saniye"
+      },
+      "stars" : {
+        "help" : "Coinlerinden sonra Paribu'da en çok yükselen ve düşen coin ile piyasanın genel durumu.",
+        "label" : "Günün yıldızları"
+      }
+    },
+    "name" : "Paribu Takip"
+  },
+  "version" : "1.3.0"
+}
