@@ -1,0 +1,32 @@
+{
+  "actions" : [
+    {
+      "id" : "restart",
+      "label" : "Restart"
+    },
+    {
+      "id" : "chase",
+      "label" : "Jump to chase"
+    }
+  ],
+  "author" : "erhantezakar",
+  "category" : "Fun",
+  "description" : "A silver coupe, a rotating wheel and a chase at dawn. A 60-second film for the 64 × 16 display.",
+  "icon" : {
+    "color" : "#006653",
+    "path" : "M 6.1 5.3 Q 6.6 4.5 8 4.5 H16 Q17.4 4.5 17.9 5.3 L20.2 9.6 Q22.5 10.4 22.5 13 V17 H21 V19.4 H17.5 V17 H6.5 V19.4 H3 V17 H1.5 V13 Q1.5 10.4 3.8 9.6 Z M7.8 6.6 L6 9.8 H18 L16.2 6.6 Z M3.6 11.7 L4.3 13.9 L8.4 14.3 L7.4 12.5 Z M20.4 11.7 L16.6 12.5 L15.6 14.3 L19.7 13.9 Z M9.4 13.6 L10.2 15.5 H13.8 L14.6 13.6 Z"
+  },
+  "inputs" : [
+
+  ],
+  "name" : "Aston Martin 007",
+  "refreshInterval" : 0.2,
+  "tr" : {
+    "actions" : {
+      "chase" : "Kovalamacaya geç",
+      "restart" : "Baştan oynat"
+    },
+    "description" : "Gümüş Aston Martin ve şafakta bir kovalamaca. Film her 60 saniyede bir başa döner."
+  },
+  "version" : "1.0.1"
+}
